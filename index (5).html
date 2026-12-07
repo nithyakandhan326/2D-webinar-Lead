@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodeNest – Learn to Code. Get Certified. Just Rs 9.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{--bg:#fff;--alt:#f8fafc;--ink:#1b1b24;--mut:#475569;--sub:#64748b;--line:#e2e8f0;--pri:#4f46e5;--pri-t:#e0e7ff;--pri-i:#1e1b4b;--acc:#f97316;--acc-i:#431407;--chip:#f1f5f9;--ok:#15803d;--ok-t:#dcfce7;--err:#dc2626;--sh:0 1px 1px rgba(0,0,0,.05);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--alt:#151924;--ink:#f1f1f7;--mut:#b4bccb;--sub:#94a3b8;--line:#2a3140;--pri:#818cf8;--pri-t:#26285a;--pri-i:#e0e7ff;--chip:#1e2433;--ok:#4ade80;--ok-t:#14351f;--err:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1117;--alt:#151924;--ink:#f1f1f7;--mut:#b4bccb;--sub:#94a3b8;--line:#2a3140;--pri:#818cf8;--pri-t:#26285a;--pri-i:#e0e7ff;--chip:#1e2433;--ok:#4ade80;--ok-t:#14351f;--err:#f87171;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:Poppins,Inter,sans-serif;margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center;box-shadow:var(--sh)}
+nav{display:flex;gap:32px;font-weight:600;font-size:14px;color:var(--mut)}
+nav a:hover{color:var(--pri)}
+.row{display:flex;gap:12px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 21px;border-radius:12px;font-weight:600;font-size:14px}
+.btn.o{background:var(--acc);border-color:var(--acc);color:var(--acc-i);box-shadow:var(--sh)}
+.btn.o:hover{filter:brightness(.95)}
+.btn.lg{padding:14px 28px;font-size:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.who{font-size:14px;font-weight:600;color:var(--mut)}
+section{padding:64px 0}
+.alt{background:var(--alt);border-block:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--pri-t);color:var(--pri-i);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:600}
+h1{font-size:48px;line-height:56px;letter-spacing:-.75px;margin:24px 0}
+.lead{font-size:18px;line-height:28px;color:var(--mut);max-width:560px;margin:0 0 24px}
+.ticks{display:grid;gap:8px;margin-top:24px;font-size:14px;color:var(--mut);list-style:none;padding:0}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+.frame{background:var(--alt);border:1px solid var(--line);border-radius:24px;padding:17px;box-shadow:var(--sh)}
+.frame svg{display:block;width:100%;height:auto;border-radius:16px}
+h2{font-size:36px;line-height:44px;letter-spacing:-.5px}
+.sub{color:var(--mut);margin:8px 0 0;max-width:660px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.pill{background:var(--bg);border:1px solid var(--line);color:var(--pri);padding:9px 17px;border-radius:99px;font-size:14px;font-weight:600}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:16px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--pri-t);color:var(--pri);display:grid;place-items:center;font:700 14px Poppins,sans-serif}
+.tag{background:var(--chip);color:var(--mut);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.card h3{font-size:20px;line-height:28px;font-weight:600}
+.card p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--mut)}
+.card .btn{width:100%;margin-top:auto}
+.card .body{flex:1}
+.card .btn.done{background:var(--ok-t);border-color:var(--ok-t);color:var(--ok)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step .top .ico{font-size:18px}
+.cert{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.cert h2{margin:20px 0}
+.list{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:12px}
+.list li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:10px}
+.diploma{background:var(--bg);border:2px solid var(--pri);border-radius:24px;padding:18px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.diploma>div{border:1px solid var(--line);border-radius:16px;padding:33px;display:grid;gap:24px}
+.dh,.df{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh{border-bottom:1px solid var(--line);padding-bottom:17px;font-size:14px;color:var(--sub)}
+.df{border-top:1px solid var(--line);padding-top:17px;font-size:12px;color:var(--sub)}
+.dm{text-align:center;color:var(--mut);display:grid;gap:8px}
+.dm b{color:var(--ink)}
+.dm .nm{font:600 24px Poppins,sans-serif;color:var(--ink)}
+.qr{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--chip);display:grid;place-items:center}
+.quote{gap:20px}
+.quote p{font-size:16px;line-height:24px}
+.quote .by{border-top:1px solid var(--line);padding-top:9px;display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--pri-t);color:var(--pri);display:grid;place-items:center;font:600 16px Poppins,sans-serif}
+.by small{display:block;color:var(--sub);font-size:14px}
+.faq{max-width:768px;margin:32px auto 0;display:grid;gap:12px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--sh)}
+summary{font:600 16px Poppins,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"⌃";transform:rotate(180deg);transition:transform .2s;color:var(--sub)}
+details[open] summary::after{transform:none}
+details p{margin:12px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:49px 0 48px}
+footer .bar{flex-wrap:wrap;font-size:14px;color:var(--mut)}
+footer nav{font-weight:400;gap:24px;flex-wrap:wrap}
+.center{text-align:center}.center .sub{margin-inline:auto}
+#mine{display:none}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:28px;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,17,23,.55)}
+dialog h3{font-size:24px;margin-bottom:4px}
+dialog .x{float:right;border:0;background:none;color:var(--sub);font-size:24px;line-height:1}
+.f{display:grid;gap:4px;margin-top:14px}
+.f label{font-size:14px;font-weight:600}
+.f input,.f select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.f.bad input,.f.bad select{border-color:var(--err)}
+.f .e{display:none;color:var(--err);font-size:12px}
+.f.bad .e{display:block}
+.ph{display:flex;gap:8px}.ph span{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--chip);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mut)}
+.chk input{margin-top:4px}
+dialog .btn.o{width:100%;margin-top:20px}
+.sw{margin-top:16px;text-align:center;font-size:14px;color:var(--mut)}
+.sw button{border:0;background:none;color:var(--pri);font-weight:600;padding:0}
+.price{display:flex;justify-content:space-between;padding:14px 16px;background:var(--alt);border:1px solid var(--line);border-radius:12px;margin-top:16px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1000px){.grid5{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.hero,.cert{grid-template-columns:1fr}nav{display:none}}
+@media (max-width:640px){h1{font-size:34px;line-height:42px}h2{font-size:28px;line-height:36px}.grid5,.grid4,.grid3,.two{grid-template-columns:1fr}.wrap{padding:0 16px}.who{display:none}.diploma>div{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>CodeNest</a>
+  <nav><a href="#courses">Courses</a><a href="#how">How it Works</a><a href="#certificate">Certificate</a><a href="#faq">FAQ</a></nav>
+  <div class="row" id="auth"></div>
+</div></header>
+
+<main id="top">
+<section><div class="wrap hero">
+  <div>
+    <span class="badge">★ Learn to Code. Get Certified. Just Rs 9.</span>
+    <h1>Learn Any Programming Language Easily</h1>
+    <p class="lead">Start from zero with guided lessons, an interactive code runner, and quick quizzes. Pass the final test and earn your verified certificate for just Rs 9.</p>
+    <div class="row" style="flex-wrap:wrap;gap:16px">
+      <button class="btn o lg" data-start>Start Learning for Rs 9</button>
+      <a href="#courses" style="color:var(--pri);font-weight:600;padding:12px 16px">Browse 10 Languages ›</a>
+    </div>
+    <ul class="ticks"><li>Instant course unlock</li><li>Beginner-friendly examples</li><li>Verified PDF certificate</li></ul>
+  </div>
+  <div class="frame">
+    <svg viewBox="0 0 558 417" role="img" aria-label="Student coding on a laptop with CodeNest">
+      <rect width="558" height="417" fill="#e0e7ff"/><circle cx="470" cy="80" r="60" fill="#c7d2fe"/><circle cx="70" cy="340" r="80" fill="#fed7aa"/>
+      <rect x="110" y="90" width="338" height="210" rx="14" fill="#1e1b4b"/>
+      <rect x="124" y="104" width="310" height="182" rx="8" fill="#0f172a"/>
+      <g stroke-linecap="round" stroke-width="8"><path d="M146 134h70" stroke="#f97316"/><path d="M226 134h90" stroke="#818cf8"/><path d="M164 160h120" stroke="#4ade80"/><path d="M294 160h60" stroke="#94a3b8"/><path d="M164 186h50" stroke="#818cf8"/><path d="M224 186h110" stroke="#f97316"/><path d="M146 212h80" stroke="#94a3b8"/><path d="M164 238h140" stroke="#4ade80"/></g>
+      <path d="M70 300h418l-24 28H94z" fill="#4f46e5"/><rect x="230" y="305" width="98" height="6" rx="3" fill="#818cf8"/>
+      <rect x="352" y="214" width="120" height="48" rx="12" fill="#f97316"/><text x="412" y="244" font-family="Poppins,sans-serif" font-weight="700" font-size="18" fill="#431407" text-anchor="middle">Rs 9 ✓</text>
+    </svg>
+  </div>
+</div></section>
+
+<section class="alt" id="courses"><div class="wrap">
+  <div class="head"><div><h2>Choose Your Language</h2><p class="sub">Every course includes full step-by-step lessons, practice code editor, quizzes, and a final certification test.</p></div><span class="pill">Flat Rs 9 per course</span></div>
+  <div class="grid5" id="langs"></div>
+</div></section>
+
+<section id="mine"><div class="wrap">
+  <div class="head"><div><h2>My Courses</h2><p class="sub">Courses you have unlocked appear here.</p></div></div>
+  <div class="grid5" id="mineList"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="center" style="margin-bottom:40px"><h2>How It Works</h2><p class="sub">Four simple steps from your first login to your verified certificate.</p></div>
+  <div class="grid4">
+    <div class="card step"><div class="top"><span class="ico">①</span><span class="tag">Step 1</span></div><div><h3>1. Register</h3><p>Create your student account in 30 seconds using your email and +91 mobile number.</p></div></div>
+    <div class="card step"><div class="top"><span class="ico" style="background:#ffedd5;color:#c2410c">₹</span><span class="tag">Step 2</span></div><div><h3>2. Pay Rs 9</h3><p>Unlock your chosen course instantly via Google Pay, PhonePe, Paytm, or UPI.</p></div></div>
+    <div class="card step"><div class="top"><span class="ico">▶</span><span class="tag">Step 3</span></div><div><h3>3. Learn Step by Step</h3><p>Read bite-sized lessons, run real code in the built-in editor, and practice with quizzes.</p></div></div>
+    <div class="card step"><div class="top"><span class="ico" style="background:var(--ok-t);color:var(--ok)">✓</span><span class="tag">Step 4</span></div><div><h3>4. Pass &amp; Get Certified</h3><p>Pass the final test and download your verified PDF certificate to share on LinkedIn.</p></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="certificate"><div class="wrap cert">
+  <div>
+    <span class="badge" style="background:var(--ok-t);color:var(--ok)">Included in Rs 9</span>
+    <h2>Earn a Verified Certificate You Can Share</h2>
+    <p style="color:var(--mut);max-width:480px">Every CodeNest certificate includes your final score, completion date, unique verification ID, and QR code so recruiters and colleges can verify it anytime.</p>
+    <ul class="list"><li>Instant high-resolution PDF download</li><li>Unique Certificate ID &amp; QR verification</li><li>One-click LinkedIn profile sharing</li></ul>
+    <button class="btn o lg" data-start>Start Learning for Rs 9</button>
+  </div>
+  <div class="diploma"><div>
+    <div class="dh"><span class="brand" style="font-size:16px;color:var(--ink)">CodeNest</span><span style="font-family:ui-monospace,monospace">ID: CN-2026-8492</span></div>
+    <div class="dm"><span style="color:var(--pri);font-size:12px;font-weight:600;letter-spacing:.6px">CERTIFICATE OF COMPLETION</span><span>This certifies that</span><span class="nm">Aarav Sharma</span><span>has successfully completed the <b>Python Programming</b> course with a score of <b style="color:var(--ok)">94%</b>.</span></div>
+    <div class="df"><div><b style="color:var(--ink);font-size:14px">Dr. Kavita Mehta</b><br>Academic Director, CodeNest</div><div class="row"><div style="text-align:right"><b style="color:var(--ink)">07 Dec 2026</b><br>Verified Issue Date</div><span class="qr"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color:var(--ink)"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm10-2h2v2h-2zm4 0h2v4h-4v-2h2zm-4 4h2v4h-2zm4 2h2v2h-2z"/></svg></span></div></div>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center" style="margin-bottom:40px"><h2>Loved by First-Time Coders</h2><p class="sub">Thousands of students across India started their coding journey on CodeNest.</p></div>
+  <div class="grid3">
+    <div class="card quote"><p>“I always thought Python was hard, but CodeNest broke every topic into tiny lessons. Running code right below each explanation helped me clear my college lab test.”</p><div class="by"><span class="av">AV</span><div><b>Ananya Verma</b><small>B.Sc. Student, Pune</small></div></div></div>
+    <div class="card quote"><p>“Paying Rs 9 through Google Pay took five seconds and unlocked the entire Java course immediately. The final test and certificate gave me real confidence for interviews.”</p><div class="by"><span class="av">RK</span><div><b>Rohan Kulkarni</b><small>Engineering Fresher, Bengaluru</small></div></div></div>
+    <div class="card quote"><p>“Clean layout with zero distractions. I finished HTML &amp; CSS over a weekend and shared my verified CodeNest certificate on LinkedIn the same evening.”</p><div class="by"><span class="av">PN</span><div><b>Priya Nair</b><small>BCA Student, Kochi</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq" style="border-bottom:0"><div class="wrap">
+  <div class="center"><h2>Frequently Asked Questions</h2><p class="sub">Everything you need to know before starting your first course.</p></div>
+  <div class="faq">
+    <details open><summary>Is Rs 9 really all I pay for a full course and certificate?</summary><p>Yes. Rs 9 is a one-time fee per language that unlocks every lesson, the interactive code runner, chapter quizzes, the final exam, and your downloadable PDF certificate.</p></details>
+    <details><summary>Do I need any prior coding experience?</summary><p>No. Every course starts from zero with beginner-friendly examples.</p></details>
+    <details><summary>Which payment methods are supported?</summary><p>Google Pay, PhonePe, Paytm, and any UPI app.</p></details>
+    <details><summary>Can I learn on my phone?</summary><p>Yes. The site works on phones, tablets, and laptops.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap bar">
+  <div><div class="brand"><span class="logo" style="width:36px;height:36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>CodeNest</div><div style="margin-top:8px">Learn to Code. Get Certified. Just Rs 9.</div></div>
+  <nav><a href="#courses">Courses</a><a href="#how">How it Works</a><a href="#certificate">Verify Certificate</a><a href="#faq">FAQ</a><a href="#top">Terms &amp; Privacy</a></nav>
+  <div style="color:var(--sub)">© 2026 CodeNest. All rights reserved.</div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const COURSES=[
+["python","Python","Py","Beginner","Clean syntax for automation, AI, and backend apps."],
+["c","C","C","Foundation","Core logic, pointers, arrays, and memory basics."],
+["cpp","C++","C++","DSA Ready","Object-oriented programming and STL essentials."],
+["java","Java","Jv","Beginner","Classes, OOP concepts, and placement prep."],
+["sql","SQL","SQL","Data","Queries, joins, filtering, and database design."],
+["js","JavaScript","JS","Web","Interactive web logic, DOM events, and ES6."],
+["html","HTML & CSS","</>","Beginner","Page structure, Flexbox, Grid, and responsive UI."],
+["php","PHP","PHP","Backend","Server-side scripting, forms, and MySQL CRUD."],
+["go","Go","Go","Cloud","Fast APIs, structs, and simple concurrency."],
+["kotlin","Kotlin","Kt","Mobile","Modern Android app foundations and null safety."]];
+const $=s=>document.querySelector(s), dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pending=null;
+
+/* ---- storage (demo only: browser localStorage) ---- */
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+const users=()=>store.get('cn_users',{});
+const me=()=>{const e=store.get('cn_session',null);return e?users()[e]:null};
+async function hash(t){
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch(e){return btoa(t)}
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---- page rendering ---- */
+function card(c,u){
+  const owned=u&&u.courses.includes(c[0]);
+  return `<article class="card"><div class="top"><span class="ico">${esc(c[2])}</span><span class="tag">${c[3]}</span></div>
+  <div class="body"><h3>${esc(c[1])}</h3><p>${c[4]}</p></div>
+  <button class="btn ${owned?'done':'o'}" data-course="${c[0]}">${owned?'Open course':'Enroll for Rs 9'}</button></article>`;
+}
+function render(){
+  const u=me();
+  $('#langs').innerHTML=COURSES.map(c=>card(c,u)).join('');
+  const mine=u?COURSES.filter(c=>u.courses.includes(c[0])):[];
+  $('#mine').style.display=mine.length?'block':'none';
+  $('#mineList').innerHTML=mine.map(c=>card(c,u)).join('');
+  $('#auth').innerHTML=u
+    ?`<span class="who">Hi, ${esc(u.name.split(' ')[0])}</span><button class="btn" id="out">Logout</button>`
+    :`<button class="btn" id="in">Login</button><button class="btn o" id="reg">Get Started</button>`;
+}
+
+/* ---- dialogs ---- */
+const close='<button class="x" type="button" aria-label="Close" data-x>×</button>';
+function open(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
+function field(id,label,input,err){return `<div class="f" id="f-${id}"><label for="${id}">${label}</label>${input}<span class="e">${err}</span></div>`}
+
+function regView(){
+  const course=pending&&COURSES.find(c=>c[0]===pending);
+  open(`${close}<h3 id="dt">Create your account</h3>
+  <p style="margin:0;color:var(--mut);font-size:14px">${course?`Fill in every detail to enroll in ${esc(course[1])}.`:'Fill in every detail to register. All fields are required.'}</p>
+  <form id="rf" novalidate>
+  ${field('name','Full name','<input id="name" autocomplete="name" placeholder="As it should appear on your certificate">','Enter your full name (letters only, at least 3 characters).')}
+  ${field('email','Email','<input id="email" type="email" autocomplete="email" placeholder="you@example.com">','Enter a valid email address.')}
+  ${field('phone','Mobile number','<div class="ph"><span>+91</span><input id="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></div>','Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.')}
+  <div class="two">
+  ${field('city','City','<input id="city" autocomplete="address-level2" placeholder="e.g. Chennai">','Enter your city.')}
+  ${field('role','I am a','<select id="role"><option value="">Select</option><option>School student</option><option>College student</option><option>Fresher</option><option>Working professional</option></select>','Choose one.')}
+  </div>
+  ${field('pw','Password','<input id="pw" type="password" autocomplete="new-password" placeholder="At least 6 characters">','Use at least 6 characters.')}
+  <label class="chk"><input type="checkbox" id="terms"><span>I confirm these details are correct and agree to the Terms &amp; Privacy.</span></label>
+  <button class="btn o" id="go" disabled>Register</button></form>
+  <p class="sw">Already registered? <button type="button" data-view="login">Login</button></p>`);
+  const R={
+    name:v=>/^[A-Za-z][A-Za-z .'-]{2,}$/.test(v.trim()),
+    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    phone:v=>/^[6-9]\d{9}$/.test(v),
+    city:v=>v.trim().length>=2,
+    role:v=>v!=='',
+    pw:v=>v.length>=6
+  };
+  const val=()=>Object.keys(R).every(k=>R[k]($('#'+k).value))&&$('#terms').checked;
+  const sync=()=>{$('#go').disabled=!val()};
+  Object.keys(R).forEach(k=>{
+    const el=$('#'+k);
+    el.addEventListener('input',()=>{if(k==='phone')el.value=el.value.replace(/\D/g,'');sync();if($('#f-'+k).classList.contains('bad'))$('#f-'+k).classList.toggle('bad',!R[k](el.value))});
+    el.addEventListener('blur',()=>$('#f-'+k).classList.toggle('bad',!R[k](el.value)));
+  });
+  $('#terms').addEventListener('change',sync);
+  $('#rf').addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    Object.keys(R).forEach(k=>$('#f-'+k).classList.toggle('bad',!R[k]($('#'+k).value)));
+    if(!val())return;
+    const all=users(),email=$('#email').value.trim().toLowerCase();
+    if(all[email]){$('#f-email .e').textContent='This email is already registered. Login instead.';$('#f-email').classList.add('bad');return}
+    all[email]={name:$('#name').value.trim(),email,phone:'+91'+$('#phone').value,city:$('#city').value.trim(),role:$('#role').value,pw:await hash($('#pw').value),courses:[],joined:new Date().toISOString()};
+    if(!store.set('cn_users',all)||!store.set('cn_session',email)){toast('Could not save your account. Check that browser storage is allowed.');return}
+    render();afterAuth('Registration complete. Welcome to CodeNest!');
+  });
+}
+function loginView(){
+  open(`${close}<h3 id="dt">Login</h3>
+  <form id="lf" novalidate>
+  ${field('le','Email','<input id="le" type="email" autocomplete="email">','Enter your registered email.')}
+  ${field('lp','Password','<input id="lp" type="password" autocomplete="current-password">','Email or password is incorrect.')}
+  <button class="btn o">Login</button></form>
+  <p class="sw">New here? <button type="button" data-view="reg">Register</button></p>`);
+  $('#lf').addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const e=$('#le').value.trim().toLowerCase(),u=users()[e];
+    if(!u||u.pw!==await hash($('#lp').value)){$('#f-lp').classList.add('bad');return}
+    store.set('cn_session',e);render();afterAuth('Logged in.');
+  });
+}
+function payView(id){
+  const c=COURSES.find(x=>x[0]===id),u=me();
+  open(`${close}<h3 id="dt">Unlock ${esc(c[1])}</h3>
+  <p style="margin:0;color:var(--mut);font-size:14px">Registered as ${esc(u.name)} (${esc(u.phone)}).</p>
+  <div class="price"><span>${esc(c[1])} course + certificate</span><span>Rs 9</span></div>
+  <form id="pf" novalidate>
+  ${field('upi','Your UPI ID','<input id="upi" autocomplete="off" placeholder="name@okhdfcbank">','Enter a valid UPI ID, like name@bank.')}
+  <button class="btn o">Pay Rs 9</button></form>
+  <p class="sw" style="font-size:12px">Demo checkout: no money is charged. Connect a payment gateway (Razorpay, PhonePe) to take real payments.</p>`);
+  $('#pf').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const ok=/^[\w.-]{2,}@[A-Za-z]{2,}$/.test($('#upi').value.trim());
+    $('#f-upi').classList.toggle('bad',!ok);if(!ok)return;
+    const all=users(),x=all[u.email];if(!x.courses.includes(id))x.courses.push(id);
+    store.set('cn_users',all);dlg.close();pending=null;render();toast(c[1]+' unlocked. Happy learning!');
+  });
+}
+function afterAuth(msg){
+  if(pending){const id=pending,u=me();if(u.courses.includes(id)){dlg.close();pending=null;toast('You already own this course.')}else payView(id)}
+  else{dlg.close();toast(msg)}
+}
+function enroll(id){
+  const u=me();
+  if(!u){pending=id;regView();return}
+  if(u.courses.includes(id)){toast('Course unlocked. Plug your lessons in here.');return}
+  pending=id;payView(id);
+}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-x]')){dlg.close();return}
+  const v=t.closest('[data-view]');if(v){v.dataset.view==='login'?loginView():regView();return}
+  const c=t.closest('[data-course]');if(c){enroll(c.dataset.course);return}
+  if(t.closest('[data-start]')){const u=me();if(u){location.hash='courses';toast('Pick a course to unlock.')}else{pending=null;regView()}return}
+  if(t.id==='reg'){pending=null;regView()}
+  if(t.id==='in')loginView();
+  if(t.id==='out'){store.set('cn_session',null);render();toast('Logged out.')}
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+</script>
+</body>
+</html>
